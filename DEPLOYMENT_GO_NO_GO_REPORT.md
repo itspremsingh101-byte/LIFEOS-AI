@@ -1,0 +1,3 @@
+﻿# Deployment Go/No-Go
+
+**Decision: NO-GO.** The live Supabase API returns PGRST205 for all 14 required tables. Live auth, data persistence, RLS and RPC permissions cannot be accepted. No production deployment or publish was performed. Current local checks pass: backend 11/11 (including SSE bearer auth/query-token rejection), frontend tests 2/2, frontend production build, syntax 55/55, both npm audits 0 vulnerabilities, frontend build contains no service-role key, and live Gemini request validates under Zod 4. Browser E2E is not tested. Resolve and verify Supabase schema, configure production origins/secrets and complete live/browser acceptance before deployment.

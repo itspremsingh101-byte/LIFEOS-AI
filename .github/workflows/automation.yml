@@ -1,0 +1,24 @@
+name: LIFEOS AI Autonomous Scheduler
+
+on:
+  schedule:
+    # Runs daily at 06:00 UTC and weekly checks on Sundays
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+jobs:
+  trigger-lifeos-automation:
+    runs-on: ubuntu-latest
+    env:
+      BACKEND_AUTOMATION_URL: ${{ secrets.BACKEND_AUTOMATION_URL }}
+      AUTOMATION_SECRET: ${{ secrets.AUTOMATION_SECRET }}
+    steps:
+      - name: Call Protected LIFEOS Automation Endpoint
+        run: |
+          if [ -z "$BACKEND_AUTOMATION_URL" ] || [ -z "$AUTOMATION_SECRET" ]; then
+            echo "Skipping: BACKEND_AUTOMATION_URL or AUTOMATION_SECRET secret not configured."
+            exit 0
+          fi
+          HEALTH_URL="${BACKEND_AUTOMATION_URL%/automation/run}/health"
+          curl --silent --max-time 45 "$HEALTH_URL" > /dev/null || true
+          curl --fail --silent --show-error --retry 2 --retry-delay 5 --retry-all-errors --max-time 60 -X POST "$BACKEND_AUTOMATION_URL" -H "Content-Type: application/json" -H "x-automation-secret: $AUTOMATION_SECRET" -d '{"mode":"all"}'
