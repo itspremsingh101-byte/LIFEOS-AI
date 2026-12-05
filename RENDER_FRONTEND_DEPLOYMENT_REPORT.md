@@ -9,6 +9,7 @@
 - Publish directory: `dist` (confirmed by successful Vite production build)
 - Client-side routing: rewrite `/*` to `/index.html`
 - API variable: `VITE_API_URL`, build-time value must be the backend URL ending with `/api`
+- Deployment configuration commit: `2ba0ab8` on GitHub `master`.
 - Public URL: **None assigned**; no Render static site was created or inspected.
 
 The Vite build passes locally (2,083 modules); frontend tests pass 2/2. The static bundle is generated at build time, so `VITE_API_URL` must be set before deployment/rebuild. No backend URL exists yet. Browser console, public site, and live frontend-to-backend requests are **NOT TESTED**.

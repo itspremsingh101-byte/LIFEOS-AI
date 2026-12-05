@@ -7,6 +7,7 @@
 - Root: `backend`
 - Build/start: `npm ci` / `npm start`
 - Health check: `/api/health` (implemented)
+- Deployment configuration commit: `2ba0ab8` on GitHub `master`.
 - URL: **None assigned**; no Render service was created or inspected.
 - Runtime logs: **NOT AVAILABLE**; no authenticated Render workspace access.
 
